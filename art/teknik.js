@@ -44,7 +44,8 @@
   <radialGradient id="tk-warm" cx=".15" cy=".05" r=".9"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".55"/><stop offset=".6" stop-color="#ffe7b0" stop-opacity="0"/></radialGradient>
   <linearGradient id="tk-cool" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#3a3a8a" stop-opacity="0"/><stop offset="1" stop-color="#3a3a8a" stop-opacity=".35"/></linearGradient>`;
 
-  let uid = 0;
+  let uid = 0, W = 400, H = 500;
+  const setSize = (w, h) => { W = w; H = h; };
   // ---------- Bir parçayı tüm katmanlarıyla çiz ----------
   // Sıra: düz renk → metal yansıma → sert gölge → yumuşak gölge → kenar ışığı → parlama → çizgi
   function part(p, rim = '#d4ecff') {
@@ -56,13 +57,20 @@
     if (p.sh) o += `<path class="s2" d="${p.sh}" fill="${shade(c, p.mat === 'skin' ? .8 : 1)}" clip-path="url(#${id}c)"/>`;
     // 4. Yumuşak gölge / ortam kapanması: bulanıklaştırılmış daha koyu katman → resimsi geçiş
     const ao = p.ao || p.sh;
+    // Otomatik gölge: şekilden, sol üste kaydırılmış kopyası çıkarılır → sağ alt kenarda gölge hilali
+    if (p.au) {
+      o += `<mask id="${id}a"><path d="${p.d}" fill="#fff"/><path d="${p.d}" fill="#000" transform="translate(${-p.au} ${-p.au})"/></mask>`;
+      o += `<rect class="s2" width="${W}" height="${H}" fill="${shade(c, p.mat === 'skin' ? .8 : 1)}" mask="url(#${id}a)"/>`;
+      o += `<mask id="${id}b"><path d="${p.d}" fill="#fff"/><path d="${p.d}" fill="#000" transform="translate(${-p.au * 2.2} ${-p.au * 2.2})" filter="url(#tk-soft)"/></mask>`;
+      o += `<rect class="s3" width="${W}" height="${H}" fill="${shade(c, p.mat === 'skin' ? 1.2 : 1.9)}" opacity="${p.mat === 'skin' ? .3 : .5}" mask="url(#${id}b)"/>`;
+    }
     if (ao) o += `<g class="s3" clip-path="url(#${id}c)"><path d="${ao}" fill="${shade(c, p.mat === 'skin' ? 1.1 : 1.9)}" opacity="${p.mat === 'skin' ? .28 : .55}" filter="url(#tk-soft)"/></g>`;
     // Kumaş/saç içinde fırça dokusu
-    if (p.mat === 'cloth' || p.mat === 'hair') o += `<rect class="s6" x="0" y="0" width="400" height="500" filter="url(#tk-brush)" opacity=".12" style="mix-blend-mode:multiply" clip-path="url(#${id}c)"/>`;
+    if (p.mat === 'cloth' || p.mat === 'hair') o += `<rect class="s6" x="0" y="0" width="${W}" height="${H}" filter="url(#tk-brush)" opacity=".12" style="mix-blend-mode:multiply" clip-path="url(#${id}c)"/>`;
     // 5. Kenar ışığı: şeklin kendisinden sola kaydırılmış kopyası çıkarılır → sağ kenarda ince ışık şeridi
     if (p.rim !== false) {
       o += `<mask id="${id}m"><path d="${p.d}" fill="#fff"/><path d="${p.d}" fill="#000" transform="translate(-6 1)" filter="url(#tk-soft2)"/></mask>`;
-      o += `<rect class="s4" width="400" height="500" fill="${rim}" opacity="${p.mat === 'metal' ? .95 : .7}" mask="url(#${id}m)"/>`;
+      o += `<rect class="s4" width="${W}" height="${H}" fill="${rim}" opacity="${p.mat === 'metal' ? .6 : .5}" mask="url(#${id}m)"/>`;
     }
     // Ayrıntı çizgileri (saç telleri, zırh yivleri, kumaş kıvrımları)
     (p.det || []).forEach(x => {
@@ -77,11 +85,11 @@
   }
   const star = (x, y, r) => `M${x} ${y - r}L${x + r * .22} ${y - r * .22}L${x + r} ${y}L${x + r * .22} ${y + r * .22}L${x} ${y + r}L${x - r * .22} ${y + r * .22}L${x - r} ${y}L${x - r * .22} ${y - r * .22}Z`;
   // 7. Genel ışık ve kağıt dokusu: sıcak ana ışık (sol üst), soğuk yansıyan ışık (alt), kağıt tanesi
-  const finish = () => `<g class="s6"><rect width="400" height="500" fill="url(#tk-warm)" style="mix-blend-mode:soft-light"/>
-    <rect width="400" height="500" fill="url(#tk-cool)" style="mix-blend-mode:multiply"/>
-    <rect width="400" height="500" filter="url(#tk-paper)" opacity=".1" style="mix-blend-mode:multiply"/></g>`;
+  const finish = (m = '') => `<g class="s6" ${m}><rect width="${W}" height="${H}" fill="url(#tk-warm)" style="mix-blend-mode:soft-light"/>
+    <rect width="${W}" height="${H}" fill="url(#tk-cool)" style="mix-blend-mode:multiply"/>
+    <rect width="${W}" height="${H}" filter="url(#tk-paper)" opacity=".1" style="mix-blend-mode:multiply"/></g>`;
   // Adım görünürlüğü: s1..s6 sınıfları, sb yalnızca adım 0'da
   const css = (sel) => [0, 1, 2, 3, 4, 5, 6].map(k => [1, 2, 3, 4, 5, 6].filter(n => n > k).map(n => `${sel}[data-step="${k}"] .s${n}`).join(',') + (k < 6 ? '{display:none}' : '')).filter(x => x !== '').join('\n') + `\n${sel}:not([data-step="0"]) .sb{display:none}`;
 
-  g.Teknik = { hex2hsl, hsl2hex, shade, light, lineOf, defs, part, star, finish, css };
+  g.Teknik = { setSize, hex2hsl, hsl2hex, shade, light, lineOf, defs, part, star, finish, css };
 })(window);
