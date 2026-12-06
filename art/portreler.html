@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karakter Portreleri</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a character-reveal gallery, bright and celebratory like a recruitment banner
+   IDEA: each portrait sits on its element's own banner card, like a gacha reveal
+   PICTURE: four large bust portraits drawn as cel-shaded vector art
+   COLOUR and TYPE: deep sky navy ground, element colours per card, gold accent; Cinzel + Nunito
+   LAYOUT: modest title, 2x2 grid of portrait cards, notes below; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#dcecff,#0b1628);--ink:light-dark(#13233a,#eaf1ff);--mute:light-dark(#4d6380,#9fb2cf);--card:light-dark(#fff,#15243b);--line:light-dark(#bcd4ee,#2a4062)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,14px);max-width:1240px;margin:0 auto}
+h1{font:900 clamp(30px,4vw,46px)/1.05 Cinzel,serif;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--mute);max-width:68ch;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.art{position:relative;aspect-ratio:4/5}
+.art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.info{padding:16px}
+.info h2{font:900 30px/1 Cinzel,serif;margin:4px 0 2px}
+.role{color:var(--mute);font-weight:700;font-size:14px}
+.el{display:inline-block;padding:1px 9px;border-radius:7px;color:#fff;font-size:13px;font-weight:800}
+.rar{font:900 14px Cinzel,serif;color:#d79600;margin-left:6px}
+.info p{margin:10px 0;font-size:15px}
+.sw{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.sw i{width:26px;height:26px;border-radius:50%;border:2px solid var(--line)}
+.notes{margin-top:22px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 20px}
+.notes h3{font:700 20px Cinzel,serif;margin:0 0 6px}
+.notes li{margin:4px 0}
+@media(max-width:900px){.card{grid-template-columns:1fr}.art{aspect-ratio:1/1}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Last Fantasy — ilk karakter portreleri</h1>
+  <p class="lead">Dört elementten dört karakter, cel-shading anime tarzında vektör olarak çizildi. Her biri oyundaki mevcut karakterlerin ilk görsel tasarımı.</p>
+  <div class="grid" id="grid"></div>
+  <div class="notes">
+    <h3>Bu çizimler hakkında</h3>
+    <ul>
+      <li>Kodla elle çizilmiş SVG vektörleri: görüntü üretim modeli kullanılmadı, telif ve lisans sorunu yok.</li>
+      <li>Her boyutta keskin kalır, dosya boyutu birkaç KB, oyuna doğrudan girer ve parçaları (saç, göz, kıyafet) ayrı ayrı canlandırılabilir.</li>
+      <li>Sınır: detay ve poz çeşitliliği bir illüstratörün ya da görüntü modelinin seviyesinde değil. Splash çizimler için yine sanatçı veya model gerekir.</li>
+    </ul>
+  </div>
+</div>
+<script>
+{
+const SKIN='#ffe4d1',SKIN_SH='#f3bca3',LINE='#3a2230';
+const EL={fire:['Ateş','#e5482f','#ff9a6b'],water:['Su','#2f8de5','#8fd0ff'],wind:['Rüzgar','#2fb86a','#a5ecb8'],dark:['Karanlık','#7b3fc4','#c7a2ff']};
+
+const C=[
+{id:'kael',n:'Kael',role:'Kılıç ustası · öncü',e:'fire',hair:['#c2412a','#4f120a'],eye:['#7a160c','#ffb53a'],shape:'sharp',brow:'firm',
+ lore:'Yanan bir adadan sağ çıkan tek kişi. Önce dalar, sonra düşünür; ekip için kalkan olmaktan çekinmez.',
+ back:'M106 255 L88 196 L110 186 L92 138 L130 140 L124 94 L163 108 L176 66 L204 96 L234 62 L248 104 L286 90 L278 138 L314 142 L292 186 L312 198 L294 255Z',
+ bangs:'M112 206 Q108 116 200 110 Q292 116 288 206 L278 236 L264 190 L250 226 L234 182 L216 218 L200 172 L184 214 L168 180 L152 226 L138 190 L124 238Z',
+ side:'M118 196 L110 290 L126 266 L132 306 L146 224Z',
+ behind:'<path d="M292 360 L352 214 L366 220 L306 366Z" fill="#6b4626"/><path d="M336 246 L374 262 L370 272 L332 256Z" fill="#e0b54a"/><circle cx="356" cy="214" r="9" fill="#e0b54a"/>',
+ outfit:'<path d="M66 500 Q76 392 176 352 L224 352 Q324 392 334 500Z" fill="#8f2219"/><path d="M150 500 L200 400 L250 500Z" fill="#6d1812"/><path d="M152 344 Q200 380 248 344 L262 374 Q200 410 138 374Z" fill="#ffc94a"/><path d="M226 384 L250 450 L230 446 L214 392Z" fill="#f0a92a"/><path d="M62 452 Q70 380 146 370 Q160 416 124 452Z" fill="#c8d0da" stroke="#5d6876" stroke-width="3"/><circle cx="96" cy="420" r="4" fill="#5d6876"/><circle cx="122" cy="400" r="4" fill="#5d6876"/>',
+ mouth:'<path d="M186 297 Q200 312 216 295 Q200 302 186 297Z" fill="#8c2a2a"/><path d="M190 298 Q200 302 212 297" stroke="#fff" stroke-width="2.4" fill="none"/>',
+ extra:'<rect x="232" y="282" width="20" height="9" rx="3" fill="#f6e3c8" stroke="#c9a77f" stroke-width="1.5" transform="rotate(-18 242 286)"/>'},
+{id:'mira',n:'Mira',role:'Şifacı · rahibe',e:'water',hair:['#f4f9ff','#8fa9cf'],eye:['#133f7e','#86dcff'],shape:'round',brow:'soft',
+ lore:'Gelgit tapınağında büyüdü. Sakin sesiyle en kaotik savaşı bile yatıştırır; ama kızınca deniz de kızar.',
+ back:'M98 215 Q92 104 200 98 Q308 104 302 215 L322 478 L276 446 L254 492 L200 410 L146 492 L124 446 L78 478Z',
+ bangs:'M110 218 Q104 112 200 106 Q296 112 290 218 Q284 192 270 180 L264 216 Q252 176 230 166 L226 204 Q212 170 192 166 L182 208 Q168 174 150 182 L140 226 Q128 196 110 218Z',
+ side:'M114 200 Q100 340 116 484 L138 452 L150 334 Q152 262 142 212Z',
+ behind:'',
+ outfit:'<path d="M66 500 Q76 392 176 352 L224 352 Q324 392 334 500Z" fill="#f3f6fb"/><path d="M178 352 L200 408 L222 352Z" fill="'+SKIN+'"/><path d="M174 350 L200 412 L226 350" stroke="#2f8de5" stroke-width="7" fill="none" stroke-linejoin="round"/><path d="M76 470 Q110 400 168 372" stroke="#2f8de5" stroke-width="5" fill="none"/><path d="M324 470 Q290 400 232 372" stroke="#2f8de5" stroke-width="5" fill="none"/><circle cx="200" cy="414" r="11" fill="#f2c14e" stroke="#a7791c" stroke-width="2.5"/><circle cx="200" cy="414" r="4" fill="#86dcff"/>',
+ mouth:'<path d="M191 299 Q200 306 209 299" stroke="'+LINE+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+ extra:'',front:'<g transform="translate(248 166)"><path d="M0 0 q14 -18 26 0 q-13 10 -26 0Z" fill="#9fe2ff" stroke="#3a86c8" stroke-width="2"/><circle cx="-4" cy="6" r="7" fill="#fff" stroke="#9fb8d8" stroke-width="2"/><circle cx="-6" cy="4" r="2" fill="#fff"/></g>'},
+{id:'lyra',n:'Lyra',role:'Okçu · gezgin',e:'wind',hair:['#a6e27a','#2d6b2c'],eye:['#1b5a26','#b8f27f'],shape:'round',brow:'soft',wink:true,
+ lore:'Rüzgarı okuyan bir gezgin. Yaydan çıkan her ok ıslık çalar; kendisi de çalar, hem de hiç susmadan.',
+ back:'M108 232 Q100 108 200 100 Q300 108 292 232Z M262 122 Q344 96 350 206 Q356 290 322 372 L312 306 L298 350 Q310 252 278 172Z',
+ bangs:'M112 214 Q108 116 206 108 Q292 116 290 206 L282 232 L270 186 L252 214 L242 172 L218 200 L212 164 L188 196 L176 164 L152 202 L142 176 L126 226Z',
+ side:'M120 200 L114 272 L128 256 L138 284 L146 220Z',
+ behind:'<path d="M80 470 L104 300 L128 304 L110 474Z" fill="#7a5230"/><path d="M98 300 l-6 -34 l8 2 l4 32Z M112 302 l0 -36 l8 4 l-2 32Z" fill="#f3f3f3"/>',
+ outfit:'<path d="M66 500 Q76 392 176 352 L224 352 Q324 392 334 500Z" fill="#2f8a52"/><path d="M138 372 Q200 338 262 372 L254 392 Q200 366 146 392Z" fill="#1f6a3c"/><path d="M104 404 L128 390 L330 496 L296 500Z" fill="#7a5230"/><rect x="196" y="428" width="22" height="18" rx="3" fill="#d6b25a" stroke="#7a5230" stroke-width="2.5" transform="rotate(28 207 437)"/>',
+ mouth:'<path d="M186 294 Q200 314 214 294Z" fill="#b2423f"/><path d="M193 304 Q200 309 207 304" fill="#ff8f8f"/>',
+ extra:'',front:'<g transform="translate(132 160) rotate(-30)"><path d="M0 0 Q14 -16 30 0 Q14 16 0 0Z" fill="#5fcf6a" stroke="#1f6a3c" stroke-width="2"/><path d="M0 0 L30 0" stroke="#1f6a3c" stroke-width="1.5"/></g>'},
+{id:'vex',n:'Vex',role:'Tırpan taşıyıcı · paralı asker',e:'dark',hair:['#5b4280','#140d20'],eye:['#4a0610','#ff3d52'],shape:'sharp',brow:'flat',
+ lore:'Ay tutulmasında doğduğu söylenir. Paraya sadık olduğunu iddia eder; ekibi hiç bırakmaması ise başka bir hikâye.',
+ back:'M98 268 L88 204 Q92 100 200 96 Q308 100 312 204 L302 282 L286 246 L282 312 L264 258Z',
+ bangs:'M108 222 Q100 110 200 102 Q300 110 298 214 Q298 276 268 306 L258 270 L248 296 Q218 254 210 200 L202 228 L188 184 L170 216 L160 180 L140 224 L130 190 L118 238Z',
+ side:'M118 202 L112 282 L126 262 L134 298 L146 226Z',
+ behind:'<path d="M318 500 L338 150 L348 150 L330 500Z" fill="#3a2a3a"/><path d="M342 152 Q300 120 250 140 Q300 136 340 168Z" fill="#c9c6dc" stroke="#433b56" stroke-width="2"/>',
+ outfit:'<path d="M66 500 Q76 392 176 352 L224 352 Q324 392 334 500Z" fill="#1c1626"/><path d="M146 292 L180 352 L156 432 L118 380Z" fill="#2a2138"/><path d="M254 292 L220 352 L244 432 L282 380Z" fill="#2a2138"/><path d="M152 304 L176 352 L158 414" stroke="#9a5ae0" stroke-width="4" fill="none"/><path d="M248 304 L224 352 L242 414" stroke="#9a5ae0" stroke-width="4" fill="none"/><path d="M162 440 Q200 470 238 440" stroke="#cfd3dc" stroke-width="4" fill="none" stroke-dasharray="6 4"/>',
+ mouth:'<path d="M188 300 Q202 304 214 293" stroke="'+LINE+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
+ extra:'<path d="M150 276 l5 -7 l5 7 l-5 7Z" fill="#7b3fc4"/>'}
+];
+
+const FACE='M124 200 Q122 270 160 310 Q186 330 200 330 Q214 330 240 310 Q278 270 276 200 Q276 118 200 116 Q124 118 124 200Z';
+const mir='transform="translate(400 0) scale(-1 1)"';
+
+function eye(c,closed){
+ if(closed)return `<path d="M144 254 Q166 234 188 254" stroke="${LINE}" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M140 246 l-6 -4 M146 240 l-4 -6" stroke="${LINE}" stroke-width="2.5" stroke-linecap="round"/>`;
+ const s=c.shape==='sharp';
+ const white=s?'M142 247 Q164 232 192 239 Q186 262 166 264 Q148 262 142 247Z':'M142 243 Q164 226 190 236 Q188 266 166 270 Q146 266 142 243Z';
+ const cy=s?249:251,ry=s?15:19;
+ return `<path d="${white}" fill="#fff"/>
+ <g clip-path="url(#ew-${c.id})"><ellipse cx="166" cy="${cy}" rx="14.5" ry="${ry}" fill="url(#ir-${c.id})" stroke="${c.eye[0]}" stroke-width="1.5"/><ellipse cx="166" cy="${cy+3}" rx="6.5" ry="${ry*.45}" fill="${c.eye[0]}" opacity=".9"/>
+ <path d="M140 ${cy-14} Q166 ${cy-24} 194 ${cy-12} L194 ${cy-4} Q166 ${cy-14} 140 ${cy-4}Z" fill="${c.eye[0]}" opacity=".45"/></g>
+ <circle cx="159" cy="${cy-7}" r="5" fill="#fff"/><circle cx="173" cy="${cy+8}" r="2.4" fill="#fff"/>
+ <path d="${s?'M136 251 Q158 230 188 236 L193 232':'M137 245 Q158 222 186 232'}" stroke="${LINE}" stroke-width="4.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M137 245 l-5 5" stroke="${LINE}" stroke-width="3" stroke-linecap="round"/>
+ <path d="M152 ${s?263:268} Q166 ${s?267:272} 182 ${s?262:265}" stroke="${LINE}" stroke-width="1.6" fill="none" opacity=".55"/>`;
+}
+function brow(c){return `<path d="${{firm:'M146 214 Q166 214 186 221',soft:'M146 215 Q164 206 184 211',flat:'M146 216 Q166 212 186 216'}[c.brow]}" stroke="${c.hair[1]}" stroke-width="2.6" transform="translate(0 -6)" fill="none" stroke-linecap="round"/>`}
+
+function portrait(c){
+ const [nm,col,soft]=EL[c.e];
+ return `<svg viewBox="0 0 400 500" role="img" aria-label="${c.n} portresi"><defs>
+ <radialGradient id="bg-${c.id}" cx=".5" cy=".38" r=".8"><stop offset="0" stop-color="${soft}"/><stop offset="1" stop-color="${col}"/></radialGradient>
+ <linearGradient id="h-${c.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.hair[0]}"/><stop offset="1" stop-color="${c.hair[1]}"/></linearGradient>
+ <linearGradient id="ir-${c.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.eye[0]}"/><stop offset=".55" stop-color="${c.eye[0]}"/><stop offset="1" stop-color="${c.eye[1]}"/></linearGradient>
+ <clipPath id="ew-${c.id}"><path d="${c.shape==='sharp'?'M142 247 Q164 232 192 239 Q186 262 166 264 Q148 262 142 247Z':'M142 243 Q164 226 190 236 Q188 266 166 270 Q146 266 142 243Z'}"/></clipPath>
+ <clipPath id="f-${c.id}"><path d="${FACE}"/></clipPath></defs>
+ <rect width="400" height="500" fill="url(#bg-${c.id})"/>
+ <g opacity=".22" fill="#fff">${[0,1,2,3,4,5,6,7].map(i=>`<path d="M200 200 L${200+420*Math.cos(i*.785)} ${200+420*Math.sin(i*.785)} L${200+420*Math.cos(i*.785+.2)} ${200+420*Math.sin(i*.785+.2)}Z"/>`).join('')}</g>
+ ${c.behind}
+ <path d="${c.back}" fill="url(#h-${c.id})"/>
+ <path d="M180 300 L180 362 L220 362 L220 300Z" fill="${SKIN}"/><path d="M180 318 Q200 346 220 318 L220 342 Q200 360 180 342Z" fill="${SKIN_SH}"/>
+ ${c.outfit}
+ <ellipse cx="124" cy="252" rx="10" ry="17" fill="${SKIN}"/><ellipse cx="276" cy="252" rx="10" ry="17" fill="${SKIN}"/>
+ <path d="${FACE}" fill="${SKIN}"/>
+ <g clip-path="url(#f-${c.id})"><path d="${c.bangs}" transform="translate(0 11)" fill="${SKIN_SH}"/></g>
+ <ellipse cx="152" cy="286" rx="13" ry="6" fill="#ff8c8c" opacity=".35"/><ellipse cx="248" cy="286" rx="13" ry="6" fill="#ff8c8c" opacity=".35"/>
+ <g transform="translate(164 252) scale(1.22) translate(-166 -250)">${eye(c,false)}</g><g ${mir}><g transform="translate(164 252) scale(1.22) translate(-166 -250)">${eye(c,c.wink)}</g></g>
+ <path d="M202 276 l-3 7 l4 1" stroke="${SKIN_SH}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+ ${c.mouth}${c.extra}
+ <path d="${c.bangs}" fill="url(#h-${c.id})"/>
+ <path d="${c.side}" fill="url(#h-${c.id})"/><path d="${c.side}" fill="url(#h-${c.id})" ${mir}/>
+ <path d="M140 156 Q166 136 196 134 Q170 144 148 166Z M212 134 Q240 136 262 152 Q238 146 214 142Z" fill="#fff" opacity=".42"/>${c.front||''}
+ ${brow(c)}<g ${mir}>${brow(c)}</g>
+ </svg>`;
+}
+
+document.getElementById('grid').innerHTML=C.map(c=>{const [nm,col]=EL[c.e];return `<article class="card">
+ <div class="art">${portrait(c)}</div>
+ <div class="info"><span class="el" style="background:${col}">${nm}</span><span class="rar">SSR</span>
+ <h2>${c.n}</h2><div class="role">${c.role}</div><p>${c.lore}</p>
+ <div class="sw" title="Renk paleti">${[c.hair[0],c.hair[1],c.eye[0],c.eye[1],col].map(x=>`<i style="background:${x}"></i>`).join('')}</div></div></article>`}).join('');
+}
+</script>
+</body>
+</html>
